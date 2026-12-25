@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<active_scanning_log project="VAPT Practice Project" day="Day 3, Active Scanning" target="192.168.56.101" date="23 December 2026" tester="Mansur Hussain Syed">
+  <title_block>
+    <title>ACTIVE SCANNING LOG</title>
+    <subtitle>Host Discovery, Port and Service Enumeration with Nmap</subtitle>
+    <project_line>VAPT Practice Project, Day 3</project_line>
+    <target_line>Target: 192.168.56.101    |    Date: 23 December 2026</target_line>
+  </title_block>
+  <section number="1" title="Document Control">
+    <document_control>
+      <entry field="Project">VAPT Practice Project</entry>
+      <entry field="Day">Day 3, Active Scanning</entry>
+      <entry field="Document">Active scanning log (active_scanning_log)</entry>
+      <entry field="Target">192.168.56.101, the Metasploitable virtual machine on labnet</entry>
+      <entry field="Activity">Host discovery, port and service enumeration with Nmap</entry>
+      <entry field="Date of activity">23 December 2026</entry>
+      <entry field="Tester">Mansur Hussain Syed</entry>
+      <entry field="Related document">Rules of Engagement, roe_document.pdf (Day 1)</entry>
+      <entry field="Classification">Coursework, internal</entry>
+    </document_control>
+  </section>
+  <section number="2" title="Purpose">
+    <paragraph>This document records the active scanning carried out on Day 3 of the VAPT practice project against 192.168.56.101, the Metasploitable virtual machine on the labnet segment. The aim was to find which host answers, which TCP ports are open on it, and what service and version sits behind each open port.</paragraph>
+    <paragraph>Unlike the Day 2 work, this step sent traffic to the target. Nmap probed the host directly: it discovered live ports, connected to each open one to read its service banner, and inferred the operating system from the way the host's TCP/IP stack responds. Every packet stayed on the isolated labnet segment.</paragraph>
+    <paragraph>One scan was run, and its result is recorded here as Nmap returned it. No service was exploited, no credential was tried, and nothing on the target was changed.</paragraph>
+  </section>
+  <section number="3" title="Basis and Scope">
+    <paragraph>Basis. The Rules of Engagement from Day 1 authorises testing of the isolated labnet segment and the two virtual machines in it, and nothing else. The target of this scan, 192.168.56.101, is the Metasploitable virtual machine inside that segment, and the scanning host, 192.168.56.10, is the Kali virtual machine beside it. The segment has no route to the internet, so no outside host could be reached from it even if one were addressed.</paragraph>
+    <subheading>In scope</subheading>
+    <bullet>the single host 192.168.56.101 on the isolated labnet segment.</bullet>
+    <bullet>TCP port discovery, service and version detection, and operating system detection on that host.</bullet>
+    <bullet>the scan output as Nmap wrote it, and the terminal record of the run.</bullet>
+    <subheading>Out of scope</subheading>
+    <bullet>every other address on the segment, including the host-only adapter address.</bullet>
+    <bullet>aditya.ac.in, the university domain reviewed on Day 2, and any internet-facing system.</bullet>
+    <bullet>exploitation of any service, login attempts, or any change to the target.</bullet>
+    <bullet>UDP scanning, evasion, denial of service, or anything that would put load on the target.</bullet>
+  </section>
+  <section number="4" title="Method and Tools">
+    <paragraph>Three commands were run in the session. The first restored the target's address after a restart had cleared it, the second confirmed that the target answered, and the third was the scan itself. The commands below are the ones actually used.</paragraph>
+    <commands>
+      <step number="1" tool="ifconfig, on the target">sudo ifconfig eth0 192.168.56.101/24</step>
+      <step number="2" tool="ping, on Kali">ping -c 3 192.168.56.101</step>
+      <step number="3" tool="Nmap 7.99, on Kali">sudo nmap -sV -O 192.168.56.101 -oX nmap_scan_results.xml</step>
+    </commands>
+    <paragraph>The scan used three Nmap options: -sV for service and version detection, -O for operating system detection, and -oX to write the result to an XML file. With no port list given, Nmap scans its default set of the 1,000 most common TCP ports. The run started at 01:36 and finished at 01:40, and Nmap reported 213.72 seconds of scan time.</paragraph>
+  </section>
+  <section number="5" title="Results">
+    <section number="5.1" title="Scan summary">
+      <paragraph>The figures below are the ones Nmap reported at the end of the run.</paragraph>
+      <scan_summary>
+        <entry field="Scan start">01:36, 23 December 2026</entry>
+        <entry field="Scan end">01:40, 23 December 2026</entry>
+        <entry field="Scan time reported by Nmap">213.72 seconds</entry>
+        <entry field="Host state">up</entry>
+        <entry field="TCP ports scanned">1,000</entry>
+        <entry field="Open TCP ports">18</entry>
+        <entry field="Closed TCP ports">982</entry>
+        <entry field="MAC address">08:00:27:A7:FB:17</entry>
+        <entry field="Device type">general purpose</entry>
+        <entry field="Operating system">Linux 2.6.X</entry>
+      </scan_summary>
+      <paragraph>All 1,000 scanned ports are accounted for: 18 open and 982 closed. A closed port answered with a TCP reset, which means the host is reachable and nothing is listening on that port. Nothing in this run was reported as filtered, so no probe was dropped on the way to the target.</paragraph>
+      <section number="5.2" title="Open ports">
+        <paragraph>The eighteen open ports are listed in port order, with the state, the service name and the version exactly as Nmap printed them. A dash means Nmap identified the service but printed no version string for it in this run.</paragraph>
+        <open_ports>
+          <port number="1" port="21" protocol="tcp" state="open" service="ftp" version="—" />
+          <port number="2" port="22" protocol="tcp" state="open" service="ssh" version="—" />
+          <port number="3" port="23" protocol="tcp" state="open" service="telnet" version="Linux telnetd" />
+          <port number="4" port="25" protocol="tcp" state="open" service="smtp" version="—" />
+          <port number="5" port="53" protocol="tcp" state="open" service="domain" version="—" />
+          <port number="6" port="80" protocol="tcp" state="open" service="http" version="—" />
+          <port number="7" port="111" protocol="tcp" state="open" service="rpcbind" version="—" />
+          <port number="8" port="139" protocol="tcp" state="open" service="netbios-ssn" version="—" />
+          <port number="9" port="445" protocol="tcp" state="open" service="microsoft-ds" version="—" />
+          <port number="10" port="512" protocol="tcp" state="open" service="exec" version="netkit-rsh rexecd" />
+          <port number="11" port="513" protocol="tcp" state="open" service="login" version="—" />
+          <port number="12" port="514" protocol="tcp" state="open" service="shell" version="Netkit rshd" />
+          <port number="13" port="1524" protocol="tcp" state="open" service="ingreslock" version="—" />
+          <port number="14" port="2049" protocol="tcp" state="open" service="nfs" version="2-4 (RPC #100003)" />
+          <port number="15" port="2121" protocol="tcp" state="open" service="ccproxy-ftp" version="—" />
+          <port number="16" port="5900" protocol="tcp" state="open" service="vnc" version="VNC (protocol 3.3)" />
+          <port number="17" port="6000" protocol="tcp" state="open" service="X11" version="—" />
+          <port number="18" port="6667" protocol="tcp" state="open" service="irc" version="UnrealIRCd" />
+        </open_ports>
+        <paragraph>The set reads as a teaching image built to be attacked rather than a production host. It carries the plaintext remote-access stack of an older Unix system, a full set of file-sharing and remote-display services, an IRC daemon, and a second FTP service on a non-standard port.</paragraph>
+        <section number="5.3" title="Operating system and host identity">
+          <paragraph>Nmap's OS detection matched the host to Linux 2.6.X, with the CPE name cpe:/o:linux:linux_kernel and the OS details recorded as Linux 2.6.9 - 2.6.33. That is a fingerprint range rather than a single version: Nmap compares the host's TCP/IP behaviour against a signature database, and the kernels inside that range behave the same way to it.</paragraph>
+          <paragraph>The MAC address 08:00:27:A7:FB:17 carries the 08:00:27 prefix assigned to the Oracle VirtualBox virtual network adapter, which places the target on virtual hardware. Nmap classified the device type as general purpose and put the network distance at 1 hop, which is what a host on the same segment should show.</paragraph>
+          <paragraph>Service info returned Host: irc.Metasploitable.LAN and OS: Linux. The hostname is the name the IRC service gives for itself, which is why Nmap reports it with the service info. It is not a DNS name and it was not resolved.</paragraph>
+          <section number="5.4" title="Output artefact">
+            <paragraph>The XML output was written to nmap_scan_results.xml, 12,913 bytes, on the Kali machine. The file holds the full record of the run: every port with its state, the service and version strings, the OS fingerprint matches and the timing. It is the artefact of record for this day, and Section 9 says where it is kept.</paragraph>
+          </section>
+        </section>
+      </section>
+    </section>
+  </section>
+  <section number="6" title="Tools and Limitations">
+    <bullet>Nmap, single run: the port set and the service banners are what the target showed between 01:36 and 01:40 on one day. A service that started or stopped outside that window would not appear.</bullet>
+    <bullet>Nmap, port coverage: the scan covered the 1,000 most common TCP ports. Ports outside that set were not probed, and no UDP scan was run, so a service listening only on an uncommon TCP port or on UDP is not in this log.</bullet>
+    <bullet>Nmap, version detection: versions come from banner matching. A service that hides its banner, or one that answers on a port it does not normally use, can be named wrongly. The labels ccproxy-ftp on 2121/tcp and ingreslock on 1524/tcp are Nmap's reading of the port and the response, and neither was confirmed by hand.</bullet>
+    <bullet>Nmap, no version printed: for twelve of the eighteen open ports Nmap identified the service but printed no version string. Those cells are a dash in Section 5.2, and the version behind each of them is still unknown.</bullet>
+    <bullet>Nmap, OS detection: the match is a range, Linux 2.6.9 to 2.6.33, because the fingerprint database cannot separate the kernels inside it. The exact kernel was not read from the host.</bullet>
+    <bullet>Environment: the target lost its IPv4 address when it was restarted. eth0 showed only an IPv6 link-local address, and a first scan returned every port as filtered because nothing answered. The address was restored with sudo ifconfig eth0 192.168.56.101/24 and reachability was confirmed with ping before the scan was run again.</bullet>
+    <bullet>Environment: an earlier attempt failed before the scan began, because a timestamp was pasted onto the end of the command line and Nmap read it as part of the output file name. The command was retyped and the scan run again.</bullet>
+    <bullet>Evidence: the terminal output of the run exists as a screenshot, not as a saved text file. The XML file is the only machine-readable record of the scan.</bullet>
+  </section>
+  <section number="7" title="Findings Summary">
+    <finding number="1">The target answers. Eighteen of the 1,000 scanned TCP ports are open and 982 are closed, with none filtered, which places the host directly on the segment one hop from the scanner.</finding>
+    <finding number="2">The host is a virtual machine on an Oracle VirtualBox adapter, MAC 08:00:27:A7:FB:17, and it identifies itself as Linux 2.6.X with a kernel between 2.6.9 and 2.6.33. That kernel series stopped receiving support long before this activity, so the host carries an operating system with no vendor fix for anything found since.</finding>
+    <finding number="3">Plaintext remote access is exposed. ftp on 21/tcp, telnet on 23/tcp with the Linux telnetd daemon, and the rsh family on 512, 513 and 514/tcp with netkit-rsh rexecd and Netkit rshd. These protocols carry the password and the whole session in clear text, and rsh trusts a host list instead of asking for a password at all.</finding>
+    <finding number="4">File sharing and remote display are open on the same host: nfs on 2049/tcp at RPC #100003, advertising versions 2 to 4, with rpcbind on 111/tcp to publish it; vnc on 5900/tcp answering with RFB protocol 3.3, the version that predates the encryption extensions; and X11 on 6000/tcp. What each of them will actually serve depends on the export and access lists on the target, which were not read.</finding>
+    <finding number="5">A wider set of application services is present: http on 80/tcp, a second FTP service on 2121/tcp that Nmap labels ccproxy-ftp, smtp on 25/tcp, domain on 53/tcp, netbios-ssn and microsoft-ds on 139 and 445/tcp, and UnrealIRCd on 6667/tcp. Port 1524/tcp is labelled ingreslock, the port associated with an ingreslock backdoor listener. None of these was exercised beyond the banner Nmap read.</finding>
+    <finding number="6">None of this is a demonstrated vulnerability. An open port is an exposed surface, not a weakness that has been shown to be exploitable: no service was attacked, no credential was tried, no file was read and no shell was opened. Establishing which of these services can actually be broken into is the work of a later day, and it stays on 192.168.56.101 inside labnet.</finding>
+    <finding number="7">The practical result for the project is the size and the age of the surface. Eighteen open ports on one host, five of them plaintext remote access, three of them file or display services, and a kernel with no support behind it, is enough material for the validation days without leaving the lab.</finding>
+  </section>
+  <section number="8" title="Next Steps">
+    <bullet>Confirm the kernel: read the version on the host itself with uname -a on the Metasploitable console, and record it against the 2.6.9 to 2.6.33 range.</bullet>
+    <bullet>Close the version gap: for the twelve ports with no version string, read each banner directly and record what the service says about itself.</bullet>
+    <bullet>Add the missing protocol: run a UDP scan of the common UDP ports, so the picture is not TCP only.</bullet>
+    <bullet>Confirm stability: repeat the scan and keep both XML files, so a port that appears in one run and not the other can be told apart from a real change on the host.</bullet>
+    <bullet>Review the configuration: read the service configuration on the target for ftp, telnet, the rsh family, the nfs exports and vnc, and record which of them accept anonymous or unauthenticated access.</bullet>
+    <bullet>Hold exploitation for its own day: every attempt is recorded before and after, stays on 192.168.56.101, and anything that changes the host is reverted or the host is restored from its snapshot.</bullet>
+  </section>
+  <section number="9" title="Evidence and Artefacts">
+    <paragraph>The scan was run with:</paragraph>
+    <command>sudo nmap -sV -O 192.168.56.101 -oX nmap_scan_results.xml</command>
+    <bullet>the XML output was saved on the Kali machine as nmap_scan_results.xml, 12,913 bytes.</bullet>
+    <bullet>the terminal output of the run is kept as a screenshot with the Day 3 material in the lab log.</bullet>
+    <bullet>no file was written to the target, no service on it was configured or changed, and no packet left the labnet segment.</bullet>
+  </section>
+  <section number="10" title="Sign-off">
+    <paragraph>Recorded by the tester named below on the date shown. The entries are what the tools returned in the session. Where a step failed or did not finish, it is recorded as such rather than left out.</paragraph>
+    <sign_off_label>Tester</sign_off_label>
+    <tester_name>Mansur Hussain Syed</tester_name>
+    <signature_line>Signature: ________________________________</signature_line>
+    <sign_off_date>23 December 2026</sign_off_date>
+  </section>
+</active_scanning_log>
